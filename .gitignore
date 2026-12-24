@@ -1,0 +1,17 @@
+data/
+manuscript/
+.github/
+.pytest_cache/
+__pycache__/
+*.docx
+*.log
+*.flag
+# manuscript source, not part of the analysis
+code/manuscript_text.py
+code/07_manuscript.py
+code/08_pdf.ps1
+code/build.sh
+docs/citation-audit.md
+docs/reading-status.md
+docs/2026-*
+docs/superpowers/

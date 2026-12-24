@@ -1,0 +1,35 @@
+{
+ "product_rows": 315673,
+ "unique_products": 315673,
+ "store_strings": 59324,
+ "products_by_name_status": {
+  "ok": 293299,
+  "token without a vowel": 8111,
+  "initials or single letters": 4981,
+  "contains digits": 5126,
+  "placeholder": 2940,
+  "empty": 1078,
+  "non-Latin": 138
+ },
+ "strings_by_name_status": {
+  "ok": 54590,
+  "token without a vowel": 2212,
+  "initials or single letters": 1160,
+  "contains digits": 1259,
+  "placeholder": 66,
+  "empty": 2,
+  "non-Latin": 35
+ },
+ "canonical_brands": 53156,
+ "brands_min_5_products": 10574,
+ "dropped_4plus_words": 186,
+ "final_brands": 10388,
+ "with_3_priced": 5268,
+ "with_10_ratings": 10355,
+ "products_in_final": 222733,
+ "words": {
+  "1": 7419,
+  "2": 2305,
+  "3": 664
+ }
+}

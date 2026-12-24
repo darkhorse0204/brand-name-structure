@@ -1,0 +1,3 @@
+docs/frozen/* -text
+docs/confirmatory-protocol.sha256 -text
+code/* -text
