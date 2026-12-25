@@ -31,7 +31,7 @@ python code/10b_robustness.py clothing       # then: new
 python code/10c_attestation.py clothing      # then: new
 python code/10d_attestation_checks.py clothing   # then: beauty, new
 python code/10e_attestation_accents.py             # does ignoring accents matter?
-python code/13a_fetch_tools.py               # second validation: Tools and Home Improvement
+python code/13a_fetch_tools.py               # second validation: Tools and Home Improvement (about 10 min)
 python code/04_brands.py tools && python code/10a_store_vs_brand.py tools && python code/13b_attest_confirm.py tools
 python code/03e_sequence.py scratch naming_z     # GRU, Transformer, ensembles; then: canine naming_z (GPU)
 python code/06_figures.py

@@ -23,7 +23,7 @@ def fig1():
     box(52, 19, 21, 13, "Models", "ridge, splines, boosting,\nsequence models; grouped\ncross-validation", BL); box(79, 19, 21, 13, "Predicted ease", "higher = read aloud\nfaster than average", BL)
     box(0, 0, 21, 12.5, "Product listings", f"{b['unique_products']/1e6:.2f} M clothing, sampled\n{be['unique_products']/1e3:.0f} k beauty, replication", OR)
     box(26, 0, 21, 12.5, "Clean brands", f"{b['final_brands']:,} clothing\n{be['final_brands']:,} beauty", OR); box(52, 0, 21, 12.5, "Outcomes", "price, rating, volume\nnet of category and year", OR)
-    box(79, 0, 21, 12.5, "Tests", "association, shape,\nword type; validated in\n4 unseen categories", OR)
+    box(79, 0, 21, 12.5, "Tests", "association, shape,\nword type; validated in\n5 unseen categories", OR)
     ar = dict(arrowstyle="-|>", color=MUT, lw=.9, shrinkA=0, shrinkB=0)
     for y in (25.5, 6.2):
         for x in (21, 47, 73): a.annotate("", (x+(5 if x < 73 else 6), y), (x, y), arrowprops=ar)
@@ -66,11 +66,12 @@ def fig5():
 
 def fig7():
     c = J("confirm")["outcomes"]["price"]; b = c["by_category"]; L = lambda d: J(f"lexicality_{d}")["price"]["interaction"]["w2:lex"]; AT = J("attestation_new")["price"]["2.0"]; U = lambda d: J(f"attestcheck_{d}")["outcomes"]["price"]["main"]["all_u"]
-    rows = [("Fashion",L("clothing"),U("clothing"),MUT,"s"),("Beauty",L("beauty"),U("beauty"),MUT,"s")] + [(n,b[k]["inter"],AT[f"all_u|{k}"],BL,"o") for n, k in (("Home","home"),("Sports","sports"),("Toys","toys"),("Pet Supplies","pet"))] + [("New categories,\npooled",c["inter"],U("new"),OR,"D")]
-    f, A = plt.subplots(1, 2, figsize=(3.4, 2.3), sharey=True)
+    T2 = J("attest_confirm")["outcomes"]["price"]
+    rows = [("Fashion",L("clothing"),U("clothing"),MUT,"s"),("Beauty",L("beauty"),U("beauty"),MUT,"s")] + [(n,b[k]["inter"],AT[f"all_u|{k}"],BL,"o") for n, k in (("Home","home"),("Sports","sports"),("Toys","toys"),("Pet Supplies","pet"))] + [("Four categories,\npooled",c["inter"],U("new"),OR,"D"), ("Tools (second\nvalidation)",T2["interaction without the attestation term"]["inter"],T2["main"]["all_u"],OR,"D")]
+    f, A = plt.subplots(1, 2, figsize=(3.4, 2.95), sharey=True)
     for a, k, t in zip(A, (1, 2), ("a) Two words \u00d7\ndictionary","b) No attested\nword")):
         for i, r in enumerate(rows): v, col, mk = r[k], r[3], r[4]; a.plot([v["lo"], v["hi"]], [i, i], color=col, lw=1.8 if mk == "D" else 1.3); a.plot(v["b"], i, mk, color=col, ms=6 if mk == "D" else 5, mec="white", mew=.5)
-        a.axvline(0, color=MUT, lw=.8); [a.axhline(q, color=GR, lw=.8) for q in (1.5, 5.5)]; a.set_title(t, fontsize=8); a.set_xlabel("Log price (95% CI)"); a.grid(axis="x", color=GR, lw=.6); a.set_axisbelow(True); a.set_xlim(-.47, .17); a.set_xticks([-.4, -.2, 0])
-    A[0].set_yticks(range(7), [r[0] for r in rows]); A[0].invert_yaxis(); f.tight_layout(w_pad=.8); save(f, "fig7_confirm")
+        a.axvline(0, color=MUT, lw=.8); [a.axhline(q, color=GR, lw=.8) for q in (1.5, 5.5, 6.5)]; a.set_title(t, fontsize=8); a.set_xlabel("Log price (95% CI)"); a.grid(axis="x", color=GR, lw=.6); a.set_axisbelow(True); a.set_xlim(-.47, .24); a.set_xticks([-.4, -.2, 0])
+    A[0].set_yticks(range(8), [r[0] for r in rows]); A[0].invert_yaxis(); f.tight_layout(w_pad=.8); save(f, "fig7_confirm")
 if __name__ == "__main__":
     F.mkdir(exist_ok=True); [g() for g in (fig1, fig3, fig4, fig5, fig7)]

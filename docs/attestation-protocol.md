@@ -30,3 +30,10 @@ the six earlier brand tables is removed. Personal names are left out. Price need
 cross-fitting; listings whose store and Brand fields agree; names attested only through foreign vocabulary; one brand per family; 10+ products; attestation thresholds
 1 and 3; inverse-probability weights for missing prices; Cinelli-Hazlett robustness values and benchmarks.
 These bound hidden confounding. They do not make the design causal.
+
+---
+## Outcome and notes (added after the analysis; the text above is unchanged)
+- Primary hypothesis: confirmed. Secondary (a), (b) and (c): confirmed. Secondary (d): not confirmed. All results are in `results/attest_confirm.json`.
+- The analysis was run once and nothing was changed after posting.
+- The fashion estimate quoted under Origin should read -0.282, not -0.283 (a rounding slip; it is not used in the test).
+- The hash in `attestation-protocol.sha256` refers to the version without this section (commit c76c814).
