@@ -1,4 +1,4 @@
-"""Brand table: market outcomes net of category and listing year, plus name features. usage: 04_brands.py clothing|beauty|home|sports|toys|pet"""
+"""Brand table: market outcomes net of category and listing year, plus name features. usage: 04_brands.py clothing|beauty|home|sports|toys|pet|tools [MIN_PRODUCTS|designed]"""
 import glob, json, sys
 from collections import Counter
 from pathlib import Path
@@ -10,6 +10,11 @@ from brand_clean import DESCRIPTOR, DESCRIPTOR_NEW, DESCRIPTOR_TOOLS, canonical,
 R = Path(__file__).resolve().parents[1]; D = R/"data/derived"
 C = "asin store brand maker price rating n_rating cats date title".split()
 
+def parts(dom, designed=False):
+    """designed: use the intended block of fashion stratum 5 (see docs/sampling-note.md)"""
+    fs = sorted(glob.glob(str(R/f"data/raw/amazon_parts/{dom}_*.gz")))
+    return [str(R/"data/raw/amazon_parts_designed"/Path(f).name) if designed and Path(f).name == "clothing_005.tsv.gz" else f for f in fs]
+
 def net(d, col, keys, min_n=30):
     """Subtract the mean of the finest category x year cell with at least min_n products."""
     out = pd.Series(np.nan, d.index)
@@ -19,11 +24,11 @@ def net(d, col, keys, min_n=30):
     return out.where(out.notna(), d[col] - d[col].mean())
 
 if __name__ == "__main__":
-    dom = sys.argv[1]; log = {}; NEW = dom not in ("clothing","beauty")
+    dom = sys.argv[1]; ARG = sys.argv[2] if len(sys.argv) > 2 else ""; FIX = ARG == "designed"; MIN = int(ARG) if ARG and not FIX else 0; tag = dom + ("_designed" if FIX else f"_min{MIN}" if MIN else ""); log = {}; NEW = dom not in ("clothing","beauty")
     if NEW: DESCRIPTOR.update(DESCRIPTOR_NEW)          # in place, so is_person sees it too
     if dom == "tools": DESCRIPTOR.update(DESCRIPTOR_TOOLS)
     lev = 1 if NEW else 2                              # category level that plays the role of clothing/shoes/jewelry
-    d = pd.concat([pd.read_csv(f, sep="\t", names=C, dtype=str, keep_default_na=False) for f in sorted(glob.glob(str(R/f"data/raw/amazon_parts/{dom}_*.gz")))])
+    d = pd.concat([pd.read_csv(f, sep="\t", names=C, dtype=str, keep_default_na=False) for f in parts(dom, FIX)])
     log["product_rows"] = len(d); d = d.drop_duplicates("asin").reset_index(drop=True); log["unique_products"] = len(d)
     u = {s: canonical(s) for s in d.store.unique()}
     log["store_strings"] = len(u); log["products_by_name_status"] = dict(Counter(d.store.map(lambda s: u[s][1])))
@@ -44,7 +49,7 @@ if __name__ == "__main__":
     d = d[d.name.notna()]; g = d.groupby("name")
     b = pd.DataFrame(dict(n_prod=g.size(), n_priced=g.lp.count(), price=g.price_net.mean(), raw_price=g.price.median(), reviews=g.reviews_net.mean(),
         n_ratings=g.nr.sum(), rating=g.rwx.sum()/g.rw.sum(), year=g.yr.median(), segment=g.seg.agg(lambda s: s.value_counts().index[0])))
-    log["canonical_brands"] = len(b); mn = 3 if dom == "beauty" else 5
+    log["canonical_brands"] = len(b); mn = MIN or (3 if dom == "beauty" else 5)
     b = b[b.n_prod >= mn].copy(); log[f"brands_min_{mn}_products"] = len(b)
     b["words"] = b.index.str.split().map(len); log["dropped_4plus_words"] = int((b.words > 3).sum()); b = b[b.words <= 3].copy()
     toks = sorted({t for s in b.index for t in s.split()})
@@ -70,6 +75,6 @@ if __name__ == "__main__":
     b["family"] = [family(ts) for ts in T]
     log["final_brands"] = len(b); log["with_3_priced"] = int((b.n_priced >= 3).sum()); log["with_10_ratings"] = int((b.n_ratings >= 10).sum())
     log["products_in_final"] = int(b.n_prod.sum()); log["words"] = b.words.value_counts().to_dict()
-    b.to_csv(D/f"brands_{dom}.csv"); json.dump(log, open(R/f"results/brands_{dom}.json","w"), indent=1, default=int)
+    b.to_csv(D/f"brands_{tag}.csv"); json.dump(log, open(R/f"results/brands_{tag}.json","w"), indent=1, default=int)
     print(json.dumps(log, indent=1, default=int)); print(b.groupby("words")[["n_phon","ease","price","raw_price","rating","reviews","dict_share","person","descriptor","n_prod","cmu_all"]].mean().round(3).to_string())
     print(b.sort_values("ease")[["ease"]].iloc[[0,1,2,3,-4,-3,-2,-1]].T.to_string()); print(b.sample(12, random_state=3)[["n_prod","words","n_phon","ease","raw_price","price","person","descriptor"]].round(2).to_string())

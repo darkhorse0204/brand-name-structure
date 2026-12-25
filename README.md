@@ -1,5 +1,5 @@
 # Brand-name structure and market outcomes
-Code and results for "Word count or word type? How brand-name structure relates to price, ratings, and rating volume on an online marketplace" (A. Jerath and Jagadeesan S).
+Code and results for "Word count or word type? How brand-name structure relates to price, ratings, and rating volume on an online marketplace" (A. Jerath and J. Srinivasan).
 
 - `code/`, `tests/`: full analysis pipeline
 - `figures/`: PNG (400 dpi) and PDF
@@ -36,6 +36,10 @@ python code/04_brands.py tools && python code/10a_store_vs_brand.py tools && pyt
 python code/03e_sequence.py scratch naming_z     # GRU, Transformer, ensembles; then: canine naming_z (GPU)
 python code/06_figures.py
 python -m pytest tests
+# sampling checks and the corrected fashion block (docs/sampling-note.md)
+python code/01c_fetch_designed_block.py
+python code/04_brands.py clothing designed && python code/04_brands.py clothing 3
+python code/14_sampling.py
 ```
 
 ## Score your own names
