@@ -1,10 +1,10 @@
 # Brand-name structure and market outcomes
-Code and results for "Word Count or Word Type? Linking Brand-Name Structure to Price, Ratings, and Rating Volume With Models Trained on Human Reading Data" (A. Jerath and Jagadeesan S).
+Code and results for "Word count or word type? How brand-name structure relates to price, ratings, and rating volume on an online marketplace" (A. Jerath and Jagadeesan S).
 
 - `code/`, `tests/`: full analysis pipeline
 - `figures/`: PNG (400 dpi) and PDF
 - `results/`: every number used in the paper, as JSON
-- `docs/`: confirmatory protocol with its later deviations; `docs/frozen/` holds the versions hashed before the data were downloaded
+- `docs/`: confirmatory protocol with its later deviations; `docs/frozen/` holds the versions hashed before the data were downloaded; `attestation-protocol.md` is the protocol of the second validation, pushed before its data were downloaded
 
 ## Reproduce (from this folder)
 ```
@@ -30,6 +30,9 @@ python code/10a_store_vs_brand.py clothing   # then: beauty, home, sports, toys,
 python code/10b_robustness.py clothing       # then: new
 python code/10c_attestation.py clothing      # then: new
 python code/10d_attestation_checks.py clothing   # then: beauty, new
+python code/10e_attestation_accents.py             # does ignoring accents matter?
+python code/13a_fetch_tools.py               # second validation: Tools and Home Improvement
+python code/04_brands.py tools && python code/10a_store_vs_brand.py tools && python code/13b_attest_confirm.py tools
 python code/03e_sequence.py scratch naming_z     # GRU, Transformer, ensembles; then: canine naming_z (GPU)
 python code/06_figures.py
 python -m pytest tests

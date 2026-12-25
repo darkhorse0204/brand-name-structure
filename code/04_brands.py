@@ -6,7 +6,7 @@ import joblib, numpy as np, pandas as pd
 from nltk.corpus import names
 import features as F
 import brand_clean
-from brand_clean import DESCRIPTOR, DESCRIPTOR_NEW, canonical, family, is_person
+from brand_clean import DESCRIPTOR, DESCRIPTOR_NEW, DESCRIPTOR_TOOLS, canonical, family, is_person
 R = Path(__file__).resolve().parents[1]; D = R/"data/derived"
 C = "asin store brand maker price rating n_rating cats date title".split()
 
@@ -21,6 +21,7 @@ def net(d, col, keys, min_n=30):
 if __name__ == "__main__":
     dom = sys.argv[1]; log = {}; NEW = dom not in ("clothing","beauty")
     if NEW: DESCRIPTOR.update(DESCRIPTOR_NEW)          # in place, so is_person sees it too
+    if dom == "tools": DESCRIPTOR.update(DESCRIPTOR_TOOLS)
     lev = 1 if NEW else 2                              # category level that plays the role of clothing/shoes/jewelry
     d = pd.concat([pd.read_csv(f, sep="\t", names=C, dtype=str, keep_default_na=False) for f in sorted(glob.glob(str(R/f"data/raw/amazon_parts/{dom}_*.gz")))])
     log["product_rows"] = len(d); d = d.drop_duplicates("asin").reset_index(drop=True); log["unique_products"] = len(d)

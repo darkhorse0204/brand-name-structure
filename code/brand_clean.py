@@ -13,6 +13,9 @@ DESCRIPTOR = {"fashion","fashions","jewelry","jewellery","jewelers","jewels","le
 DESCRIPTOR_NEW = {"home","kitchen","house","houseware","housewares","decor","furniture","bedding","textiles","cookware","kitchenware","lighting","art","arts","crafts",
     "fitness","gear","golf","fishing","hunting","tactical","cycling","athletics","athletic","toys","toy","games","game","puzzles","dolls","party","hobbies","hobby",
     "pet","pets","dog","dogs","cat","cats","aquatics","aquarium","supply","supplies","tools","equipment","goods","brands","international","group","industries","enterprises"}
+# product words added for the second validation (Tools and Home Improvement), fixed before those data were downloaded
+DESCRIPTOR_TOOLS = {"tool","hardware","electric","electrical","electronics","plumbing","faucet","faucets","lights","light","lamp","lamps","led","paint","paints","abrasives","fasteners",
+    "locks","lock","safety","security","saw","saws","blades","machinery","machine","machines","manufacturing","mfg","industrial","filters","filter","batteries","battery","power","building","construction"}
 def canonical(s):
     """-> list of lower-case tokens, or (None, reason)."""
     s = unicodedata.normalize("NFKD", s or "")

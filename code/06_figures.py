@@ -12,7 +12,7 @@ def save(f, n): f.savefig(F/f"{n}.png", bbox_inches="tight", pad_inches=.03); f.
 OUTN = {"price":"Relative price (log points)","rating":"Relative rating (stars)","reviews":"Relative rating volume (log points)"}
 
 def fig1():
-    f, a = plt.subplots(figsize=(6.9, 2.5)); a.set_xlim(0, 100); a.set_ylim(0, 36); a.axis("off")
+    f, a = plt.subplots(figsize=(6.9, 2.5)); a.set_xlim(-.4, 100.4); a.set_ylim(-.5, 36); a.axis("off")
     def box(x, y, w, h, t, s, c):
         a.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.1", fc="white", ec=c, lw=1.2))
         a.text(x+w/2, y+h-2.6, t, ha="center", va="center", weight="bold", fontsize=7.8); a.text(x+w/2, (y+h-5)/2+y/2+.3, s, ha="center", va="center", fontsize=6.1, color=MUT, linespacing=1.3)
