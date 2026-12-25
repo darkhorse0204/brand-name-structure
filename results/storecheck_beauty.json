@@ -1,0 +1,9 @@
+{
+ "products": 67787,
+ "with_brand_field": 49965,
+ "same": 0.9994996497548284,
+ "related": 0.9996397478234764,
+ "names": 7066,
+ "names_with_field": 6697,
+ "names_majority_same": 0.9998506794086904
+}

@@ -1,5 +1,5 @@
 # Brand-name structure and market outcomes
-Code and results for "Word Count or Real Words? Linking Brand-Name Structure to Price, Ratings, and Review Volume With Models Trained on Human Reading Data" (A. Jerath and Jagadeesan S).
+Code and results for "Word Count or Word Type? Linking Brand-Name Structure to Price, Ratings, and Rating Volume With Models Trained on Human Reading Data" (A. Jerath and Jagadeesan S).
 
 - `code/`, `tests/`: full analysis pipeline
 - `figures/`: PNG (400 dpi) and PDF
@@ -25,9 +25,22 @@ python code/01b_fetch_confirm.py     # confirmatory categories, about 15 min
 python code/04_brands.py home        # then: sports, toys, pet
 python code/09_confirm.py confirm    # protocol: docs/confirmatory-protocol.md
 python code/09b_ease_coined.py
+# exploratory checks added after the frozen validation
+python code/10a_store_vs_brand.py clothing   # then: beauty, home, sports, toys, pet; store field against Brand attribute
+python code/10b_robustness.py clothing       # then: new
+python code/10c_attestation.py clothing      # then: new
+python code/10d_attestation_checks.py clothing   # then: beauty, new
+python code/03e_sequence.py scratch naming_z     # GRU, Transformer, ensembles; then: canine naming_z (GPU)
 python code/06_figures.py
 python -m pytest tests
 ```
+
+## Score your own names
+After the steps above up to `03d`:
+```
+python code/score_names.py "north face" zorvella    # or a text file with one name per line
+```
+The output gives predicted reading ease and the kind of words in each name (dictionary, foreign, otherwise attested, unattested). It does not forecast price or sales.
 
 Nonword reading data go in `data/raw/nonword_naming/`: `mousikou2017_mmc1.xlsx` (supplement of doi 10.1016/j.jml.2016.09.003) and
 `complex_nonwords_controls.csv` (unimpaired participants' data, https://osf.io/6ew4c).

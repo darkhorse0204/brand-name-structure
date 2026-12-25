@@ -17,3 +17,4 @@ pillow==12.3.0
 python-docx==1.2.0
 pytest==9.1.1
 openpyxl
+transformers==5.16.1
