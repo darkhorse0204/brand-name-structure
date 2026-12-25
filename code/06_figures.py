@@ -1,4 +1,4 @@
-"""All figures, drawn from results files. Widths match IEEE Access columns (3.4 in / 6.9 in)."""
+"""All figures, drawn from results files. Widths match the journal columns (3.4 in / 6.9 in)."""
 import importlib, json
 from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
@@ -28,18 +28,6 @@ def fig1():
     for y in (25.5, 6.2):
         for x in (21, 47, 73): a.annotate("", (x+(5 if x < 73 else 6), y), (x, y), arrowprops=ar)
     a.annotate("", (89.5, 12.5), (89.5, 19), arrowprops=ar); save(f, "fig1_pipeline")
-
-def fig2():
-    T = [("naming_z","Naming latency, words"),("ldt_word_z","Lexical decision latency, words"),("nonword_z","Rejection latency, nonwords"),("nonword_err","False-alarm rate, nonwords")]
-    M = [("letters only (linear)","Letters only",MUT,"s"),("form (spline ridge)","Form, spline ridge",AQ,"D"),("form (LightGBM)","Form, LightGBM",BL,"o"),("form + word frequency (LightGBM)","Form + word frequency",OR,"^")]
-    f, a = plt.subplots(figsize=(3.4, 2.75)); rel = J("reliability")
-    for i, (t, l) in enumerate(T):
-        d = J(f"fluency_{t}")["models"]
-        for j, (m, n, c, k) in enumerate(M):
-            y = i + (j-1.5)*.17; v = d[m]; a.plot(v["ci"], [y, y], color=c, lw=1.2); a.plot(v["r2"], y, k, color=c, ms=4.5, mec="white", mew=.4, label=n if i == 0 else None)
-        a.plot([rel[t]]*2, [i-.36, i+.36], color=INK, lw=1.2, ls=(0,(2,1.5)), label="Reliability of target" if i == 0 else None)
-    a.set_yticks(range(4), [l.replace(", ", ",\n") for _, l in T]); a.invert_yaxis(); a.set_xlim(-.02, 1); a.set_xlabel("Cross-validated $R^2$ (95% CI)"); a.grid(axis="x", color=GR, lw=.6); a.set_axisbelow(True)
-    a.legend(loc="upper center", bbox_to_anchor=(.38, -.2), ncol=2, fontsize=7, handletextpad=.4, columnspacing=1); save(f, "fig2_fluency")
 
 def fig3():
     c = J("assoc_clothing")["outcomes"]; f, A = plt.subplots(1, 3, figsize=(6.9, 2.1), sharey=True); S = list(c["price"]["models"]); L = ["Words only","+ phoneme count","+ predicted ease","+ name type"]
@@ -76,13 +64,6 @@ def fig5():
         a.axvspan(2.5, 4.5, color="#f1f1f1", zorder=0, lw=0); a.set_title(f"{'abc'[i]}) {['Price','Rating','Rating volume'][i]}"); a.set_xlabel("Phonemes in name"); a.set_ylabel(["Adjusted log price","Adjusted stars","Adjusted log ratings"][i]); a.grid(axis="y", color=GR, lw=.6); a.set_axisbelow(True); a.tick_params(axis="y", colors=MUT)
     h, l = A[0].get_legend_handles_labels(); f.legend(h, l, loc="upper center", ncol=2, bbox_to_anchor=(.52, 1.08)); f.tight_layout(w_pad=1); save(f, "fig4_shape")
 
-def fig6():
-    P = {y: J(f"predict_{y}") for y in OUTN}; f, a = plt.subplots(figsize=(3.4, 2.1))
-    for i, y in enumerate(OUTN):
-        for j, (m, col, mk) in enumerate((("ridge",MUT,"s"),("spline ridge",AQ,"D"),("LightGBM",BL,"o"))):
-            v = P[y]["gain"][f"{m}|+ name type"]; yy = i+(j-1)*.22; a.plot(np.array(v[1:])*100, [yy, yy], color=col, lw=1.3); a.plot(v[0]*100, yy, mk, color=col, ms=5, mec="white", mew=.5, label={"ridge":"Ridge","spline ridge":"Spline ridge","LightGBM":"LightGBM"}[m] if i == 0 else None)
-    a.axvline(0, color=MUT, lw=.8); a.set_yticks(range(3), ["Price","Rating","Rating volume"]); a.invert_yaxis(); a.set_xlim(-.2, 5); a.set_xlabel("Added held-out $R^2$ from name features\n(percentage points, 95% CI)"); a.grid(axis="x", color=GR, lw=.6); a.set_axisbelow(True)
-    a.legend(loc="lower right", fontsize=7); save(f, "fig6_prediction")
 def fig7():
     c = J("confirm")["outcomes"]["price"]; b = c["by_category"]; L = lambda d: J(f"lexicality_{d}")["price"]["interaction"]["w2:lex"]; AT = J("attestation_new")["price"]["2.0"]; U = lambda d: J(f"attestcheck_{d}")["outcomes"]["price"]["main"]["all_u"]
     rows = [("Fashion",L("clothing"),U("clothing"),MUT,"s"),("Beauty",L("beauty"),U("beauty"),MUT,"s")] + [(n,b[k]["inter"],AT[f"all_u|{k}"],BL,"o") for n, k in (("Home","home"),("Sports","sports"),("Toys","toys"),("Pet Supplies","pet"))] + [("New categories,\npooled",c["inter"],U("new"),OR,"D")]
@@ -92,9 +73,4 @@ def fig7():
         a.axvline(0, color=MUT, lw=.8); [a.axhline(q, color=GR, lw=.8) for q in (1.5, 5.5)]; a.set_title(t, fontsize=8); a.set_xlabel("Log price (95% CI)"); a.grid(axis="x", color=GR, lw=.6); a.set_axisbelow(True); a.set_xlim(-.47, .17); a.set_xticks([-.4, -.2, 0])
     A[0].set_yticks(range(7), [r[0] for r in rows]); A[0].invert_yaxis(); f.tight_layout(w_pad=.8); save(f, "fig7_confirm")
 if __name__ == "__main__":
-    F.mkdir(exist_ok=True); [g() for g in (fig1, fig2, fig3, fig4, fig5, fig6, fig7)]
-    from PIL import Image
-    ims = [Image.open(p).convert("RGB") for p in sorted(F.glob("fig*.png"))]; ims = [i.resize((1400, int(i.height*1400/i.width))) if i.width > 1800 else i.resize((760, int(i.height*760/i.width))) for i in ims]
-    H = sum(i.height+15 for i in ims); s = Image.new("RGB", (1400, H), "white"); y = 0
-    for i in ims: s.paste(i, (0, y)); y += i.height+15
-    s.save(R/"data/derived/contact_sheet.png")
+    F.mkdir(exist_ok=True); [g() for g in (fig1, fig3, fig4, fig5, fig7)]
